@@ -72,7 +72,7 @@ export function abreAjustes() {
               ['dia', 'Dia'],
               ['noite', 'Noite']
             ],
-            E.aj.luz || 'auto',
+            ['dia', 'noite'].includes(E.aj.luz) ? E.aj.luz : 'auto',
             async k => {
               await poe('luz', k);
               miniaturas();

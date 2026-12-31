@@ -1,5 +1,5 @@
 /* Deixa o ECHO abrir sem internet. Só guarda os arquivos do próprio app; nada do que a pessoa coloca passa por aqui. */
-const VERSAO = 'echo-2';
+const VERSAO = 'echo-3';
 const PAPEIS = [
   'tranquilidade',
   'alegria',
@@ -99,7 +99,7 @@ self.addEventListener('fetch', e => {
   const pagina = e.request.mode === 'navigate' && !u.pathname.endsWith('busca.html');
   e.respondWith(
     caches.open(VERSAO).then(async c => {
-      const tem = await c.match(pagina ? raiz.href : e.request, { ignoreSearch: true });
+      const tem = await c.match(pagina ? raiz.href : e.request, { ignoreSearch: true, ignoreVary: true });
       if (tem) return tem;
       const r = await fetch(e.request);
       if (r.ok && r.type === 'basic') c.put(pagina ? raiz.href : e.request, r.clone());

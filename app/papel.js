@@ -97,7 +97,7 @@ const escuro = matchMedia('(prefers-color-scheme: dark)');
 export const noite = () => (E.aj.luz === 'noite' ? true : E.aj.luz === 'dia' ? false : escuro.matches);
 export const luzMuda = f => escuro.addEventListener?.('change', f);
 /* com pouca luz o amarelo puxa para o laranja, não para o verde */
-const baixa = ([L, C, H]) => (noite() ? [L < 0.5 ? L * 0.84 : L * 0.79, C * 0.88, H > 64 && H < 100 ? H - 9 : H] : [L, C, H]);
+const baixa = ([L, C, H]) => (noite() ? [L < 0.5 ? L * 0.84 : L * 0.82, C * 0.88, H > 64 && H < 100 ? H - 9 : H] : [L, C, H]);
 const FOLHA = () => (noite() ? [0.275, 0.007, 250] : [0.953, 0.003, 240]);
 const VERSO = () => (noite() ? [0.215, 0.007, 250] : [0.965, 0.003, 240]);
 
