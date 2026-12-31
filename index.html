@@ -4,54 +4,50 @@
 <meta charset="utf-8">
 <title>ECHO</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="description" content="Um lugar para guardar o que você sente sem precisar explicar. Você mexe, os fios respondem.">
+<meta name="description" content="Um lugar para colocar o que você sente, vê, ouve e pensa. Diário, mural e páginas, só no seu celular.">
 <!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: https://*.mzstatic.com https://*.dzcdn.net https://*.scdn.co; media-src 'self' blob: https:; connect-src 'self' https://itunes.apple.com https://accounts.spotify.com https://api.spotify.com https://*.mzstatic.com https://*.dzcdn.net https://*.scdn.co; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><!--/csp-->
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ECHO">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#8f8a83">
+<meta name="theme-color" content="#f0f1f2">
 <meta property="og:title" content="ECHO">
-<meta property="og:description" content="Você mexe, os fios respondem. Um lugar para guardar o que você sente sem precisar explicar.">
+<meta property="og:description" content="Um lugar para colocar o que você sente, vê, ouve e pensa.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://josesouzapereira.github.io/ECHO/">
 <meta property="og:image" content="https://josesouzapereira.github.io/ECHO/capa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icones/icone-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icones/icone-180.png">
-<link rel="preload" href="fontes/RobotoFlex-echo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
-<link rel="modulepreload" href="js/app.js">
-<link rel="modulepreload" href="js/base.js">
-<link rel="modulepreload" href="js/atmosferas.js">
-<link rel="modulepreload" href="js/nucleo.js">
-<link rel="modulepreload" href="js/fios.js">
-<link rel="modulepreload" href="js/esculturas.js">
-<link rel="modulepreload" href="js/tinta.js">
-<link rel="modulepreload" href="js/letras.js">
-<link rel="modulepreload" href="js/som.js">
-<link rel="modulepreload" href="js/cofre.js">
-<link rel="modulepreload" href="js/gesto.js">
-<link rel="modulepreload" href="js/ano.js">
-<link rel="modulepreload" href="js/musica.js">
-<link rel="modulepreload" href="js/recorte.js">
-<link rel="modulepreload" href="js/guardar.js">
-<link rel="modulepreload" href="js/memorias.js">
-<link rel="modulepreload" href="js/ajustes.js">
-<link rel="modulepreload" href="js/ligacoes.js">
-<link rel="modulepreload" href="js/exemplo.js">
+<link rel="icon" href="icones/echo-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/echo-180.png">
+<link rel="preload" href="fontes/Piazzolla-echo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="folha.css">
+<link rel="modulepreload" href="app/app.js">
+<link rel="modulepreload" href="app/base.js">
+<link rel="modulepreload" href="app/papel.js">
+<link rel="modulepreload" href="app/dados.js">
+<link rel="modulepreload" href="app/cofre.js">
+<link rel="modulepreload" href="app/pecas.js">
+<link rel="modulepreload" href="app/musica.js">
+<link rel="modulepreload" href="app/conta.js">
+<link rel="modulepreload" href="app/vistas.js">
+<link rel="modulepreload" href="app/por.js">
+<link rel="modulepreload" href="app/dia.js">
+<link rel="modulepreload" href="app/mural.js">
+<link rel="modulepreload" href="app/mes.js">
+<link rel="modulepreload" href="app/paginas.js">
+<link rel="modulepreload" href="app/arrasta.js">
+<link rel="modulepreload" href="app/painel.js">
 </head>
 <body>
-<canvas id="fios" aria-hidden="true"></canvas>
-<div id="capa">
-  <header id="topo"></header>
-  <main id="base"></main>
-</div>
+<main id="painel" aria-label="Painel"></main>
+<div id="vistas"></div>
+<div id="dobra" aria-hidden="true"></div>
+<nav id="aba" aria-label="Colocar"></nav>
 <div id="folhas"></div>
 <p id="aviso" role="status" aria-live="polite"></p>
-<noscript><p style="position:fixed;inset:auto 24px 24px;font:18px/1.4 sans-serif">O ECHO precisa de JavaScript para funcionar.</p></noscript>
-<script type="module" src="js/app.js"></script>
+<noscript><p class="falha">O ECHO precisa de JavaScript para funcionar.</p></noscript>
+<script type="module" src="app/app.js"></script>
 </body>
 </html>
