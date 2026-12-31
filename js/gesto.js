@@ -451,6 +451,7 @@ export class Eco {
   }
   /* riscos: [[t,x,y],...] com x e y de 0 a 1 */
   toca(riscos, { atraso = 420, volta = 0.5, vezes = 3, forca = 1, vel = 1, ao = null } = {}) {
+    if (!riscos.length) return 0;
     let t = atraso,
       f = forca;
     const dur = max(...riscos.map(r => r[r.length - 1][0])) / vel;

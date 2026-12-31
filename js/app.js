@@ -26,7 +26,7 @@ export function telaMao() {
   V.eco.para();
   document.body.dataset.tela = 'mao';
   base.replaceChildren(
-    (frase = h('p', { id: 'frase' })),
+    (frase = h('p', { id: 'frase', 'aria-live': 'polite' })),
     h('div', { class: 'fila' }, (bPrende = et('Prender', prende, { class: 'fina' }))),
     h(
       'nav',
@@ -57,6 +57,7 @@ export function atualiza(texto) {
   const n = E.atm,
     presa = E.presa?.nome === n;
   frase.replaceChildren(
+    n === 'neutro' ? '' : h('span', { class: 'ouvido' }, ATM[n].titulo + '. '),
     h(
       'mark',
       {},
@@ -105,6 +106,13 @@ async function prende() {
 export async function prendeEssa(nome) {
   E.presa = nome ? { nome, t: Date.now() } : null;
   await V.cofre.poe('presa', E.presa);
+}
+
+/* só o final do gesto ecoa, para o eco não durar mais do que o próprio gesto */
+function ultimo(riscos, ms) {
+  const fim = Math.max(...riscos.map(r => r[r.length - 1][0])),
+    de = Math.max(0, fim - ms);
+  return riscos.map(r => r.filter(p => p[0] >= de).map(([t, x, y]) => [t - de, x, y])).filter(r => r.length > 1);
 }
 
 /* ---------- a mão ---------- */
@@ -168,7 +176,7 @@ const solta = e => {
   }, 380);
   const c = ATM[E.atm].eco;
   if (g && !moderado())
-    ecoar = setTimeout(() => V.eco.toca(g, { atraso: c[0], volta: c[1], vezes: c[2], forca: c[1] * 1.3 }), 60);
+    ecoar = setTimeout(() => V.eco.toca(ultimo(g, 3200), { atraso: c[0], volta: c[1], vezes: c[2], forca: c[1] * 1.3 }), 60);
 };
 tela.addEventListener('pointerup', solta);
 tela.addEventListener('pointercancel', solta);
@@ -178,8 +186,7 @@ for (const t of ['touchstart', 'touchmove', 'gesturestart'])
 
 /* ---------- cada quadro ---------- */
 let ult = 0,
-  amostras = [],
-  queda = 0;
+  amostras = [];
 function quadro(ts) {
   requestAnimationFrame(quadro);
   if (document.hidden) {
@@ -196,10 +203,8 @@ function quadro(ts) {
   const agora = performance.now();
   if (E.tela === 'mao' && !folhaAberta() && (V.mao.vivos.size || agora - subiu < 700)) {
     const d = V.decide.passo(V.mao, agora, dt, E.atm);
-    if (d.muda) {
-      mudaAtm(d.nome);
-      E.mudou = agora;
-    }
+    /* presa é presa: os fios respondem, mas a atmosfera só muda depois que a pessoa soltar */
+    if (d.muda && E.presa?.nome !== E.atm) mudaAtm(d.nome);
   }
   V.eco.anda(dt);
   V.ano.quadro(dt);
@@ -207,16 +212,33 @@ function quadro(ts) {
   V.fios.desenha();
   E.cada?.(dt);
 }
-/* se o aparelho não acompanha, diminui a resolução antes de travar */
+/* se o aparelho não acompanha, diminui a resolução; se isso não ajudar (bateria fraca trava em 30 quadros), devolve */
+const DENSO = [2, 1.4, 1.05];
+let nivel = 0,
+  antes = 0,
+  testando = false,
+  parou = false;
 function ritmo(dt) {
+  if (parou) return;
   amostras.push(dt);
   if (amostras.length < 50) return;
   const m = amostras.sort((a, b) => a - b)[25];
   amostras = [];
-  if (m > 0.0235 && queda < 3) {
-    queda++;
-    V.fios.denso = [1.6, 1.3, 1][queda - 1];
+  const poe = n => {
+    nivel = n;
+    V.fios.denso = DENSO[n];
     V.fios.mede();
+  };
+  if (testando) {
+    testando = false;
+    if (m > antes * 0.88) {
+      poe(nivel - 1);
+      parou = true;
+    }
+  } else if (m > 0.0235 && nivel < DENSO.length - 1) {
+    antes = m;
+    testando = true;
+    poe(nivel + 1);
   }
 }
 

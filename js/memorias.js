@@ -61,6 +61,22 @@ export async function irMemorias() {
   const u = E.regs[E.regs.length - 1];
   vista = { ano: u ? new Date(u.t).getFullYear() : new Date().getFullYear(), mes: null, col: null };
   telaAno();
+  lembraCopia();
+}
+/* sem cópia, perder o celular é perder tudo; um aviso por semana, no máximo, e só quando faz diferença */
+async function lembraCopia() {
+  const c = await V.cofre.le('copia'),
+    mes = 30 * 864e5,
+    agora = Date.now();
+  if (E.regs.length < 5 || agora - (c?.quando || 0) < mes || agora - (E.aj.lembrei || 0) < 7 * 864e5) return;
+  E.aj.lembrei = agora;
+  guardaAjustes();
+  avisa(
+    c
+      ? 'Faz mais de um mês da última cópia. Toque em ECHO, no alto, para salvar outra.'
+      : 'Você ainda não tem uma cópia. Toque em ECHO, no alto, para salvar.',
+    6000
+  );
 }
 export function tranca() {
   if (!V.cofre.temSenha) return;
