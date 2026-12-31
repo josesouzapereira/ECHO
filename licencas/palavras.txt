@@ -1,0 +1,9 @@
+dados/palavras.json
+
+Vetores: "Explosion fastText Vectors (cbow, OSCAR Common Crawl + Wikipedia)", Explosion, CC0,
+distribuídos no pacote pt_core_news_md 3.8.0 do spaCy (https://github.com/explosion/spacy-models).
+Aqui foram reduzidos de 300 para 64 dimensões e guardados em 8 bits.
+
+Seleção e frequência das palavras: wordfreq, de Robyn Speer (https://github.com/rspeer/wordfreq), CC BY-SA 4.0.
+Por isso este arquivo de dados também está sob CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/

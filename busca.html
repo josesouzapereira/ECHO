@@ -1,0 +1,10 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Busca de música</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://api.deezer.com">
+<!-- Página isolada: roda o script de busca do Deezer sem enxergar nada do ECHO. -->
+<script>
+try {
+  var d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  window.ok = function (j) { parent.postMessage({ k: d.k, r: (j && j.data || []).map(function (x) { return { id: x.id, titulo: x.title, artista: x.artist && x.artist.name, album: x.album && x.album.title, capa: x.album && x.album.cover_big, trecho: x.preview }; }) }, '*'); };
+  var s = document.createElement('script'); s.src = 'https://api.deezer.com/search?limit=12&output=jsonp&callback=ok&q=' + encodeURIComponent(d.q); s.onerror = function () { parent.postMessage({ k: d.k, r: null }, '*'); }; document.documentElement.appendChild(s);
+} catch (e) { }
+</script></html>
